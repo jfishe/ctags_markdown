@@ -33,11 +33,15 @@ tags:
 - Enable `guest` parser to tag `YAML` titles.
 - Notes parser allows:
   - Tags with hyphen, period and underscore, after first letter.
-  - Hashtag and Vimwiki colon-separated inline-tags.
+  - Vimwiki colon-separated inline-tags.
+- The default Markdown parser tags hashtags.
+  It stops at a period, so `#tag-x.y` becomes `tag-x`.
 - Ignore tags in fenced code blocks and inline code.
 - Ignore Vimwiki colon-separated tags shorter than 3 characters to prevent
   tagging URL fragments and Windows drive letters.
-- Enable `UTF8` input and output encoding.
+- The notes parser does not run for Quarto (`.qmd`)
+  or R Markdown (`.rmd`) files.
+  They have only the default tags.
 
 ```bash
 ctags --list-kinds-full=Markdown
@@ -69,22 +73,34 @@ Titles is not available in earlier versions of [Universal Ctags].
 
 ```text
 ctags.d
-├── A.ctags
 └── markdown.ctags
 ```
 
-## A.ctags
-
-- `--recurse=yes`
-- `--tag-relative=always`
-- Exclude `ctags` default files and folders.
-
 ## markdown.ctags
 
-- Enable `FrontMatter` by adding `guest` and `subparser` extras.
+- Enable `FrontMatter` by adding the `guest` extra.
+  The `subparser` extra, which the notes parser needs, is enabled by default.
 - Add language field because Markdown and `FrontMatter` re-use LETTER "t".
 - Concatenate the line number and pattern with a semicolon in between,
   similar to [Vimwiki Tags](https://github.com/vimwiki/vimwiki).
+
+### Global effects
+
+The notes parser adds tags and does not change the default Markdown tags.
+These options apply to all languages because `ctags` cannot limit them to one:
+
+| OPTION                 | EFFECT                          | UNDO                   |
+| ---------------------- | ------------------------------- | ---------------------- |
+| `--extras=+{guest}`    | Tag embedded languages, e.g.,   | `--extras=-{guest}`    |
+|                        | CSS and JavaScript in HTML      |                        |
+| `--fields=+{language}` | Add `language:` to each tag     | `--fields=-{language}` |
+| `--excmd=combine`      | Use `line;/pattern/` addresses  | `--excmd=mix`          |
+
+To undo an option, set it on the command line or in a file that `ctags` loads
+after `markdown.ctags`.
+Without `guest`, YAML titles are not tagged.
+
+### Parser, fields and extras
 
 ```bash
 ctags --list-subparsers=Markdown
@@ -123,6 +139,25 @@ ctags --list-extras
 - Extract the contents of the archive folder `ctags.d` to one of the locations
   expected by [Universal Ctags], e.g., `~/.ctags.d` or
   `<project root>/.ctags.d`.
+
+### Upgrade
+
+Earlier releases included `A.ctags`, which changed settings for all languages.
+Delete the installed copy.
+To keep its behavior, set the options in a personal file, e.g.,
+`~/.ctags.d/default.ctags`:
+
+```text
+--recurse=yes
+--tag-relative=always
+--exclude=.ctags
+--exclude=.ctags.d
+--exclude=ctags.d
+```
+
+`markdown.ctags` no longer sets `--input-encoding` and `--output-encoding`.
+`ctags` copies text without conversion,
+and tags files do not have the `!_TAG_FILE_ENCODING` header.
 
 ## Testing
 
