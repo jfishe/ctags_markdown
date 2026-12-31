@@ -34,6 +34,7 @@ tags:
 - Notes parser allows:
   - Tags with hyphen, period and underscore, after first letter.
   - Hashtag and Vimwiki colon-separated inline-tags.
+- Ignore tags in fenced code blocks and inline code.
 - Ignore Vimwiki colon-separated tags shorter than 3 characters to prevent
   tagging URL fragments and Windows drive letters.
 - Enable `UTF8` input and output encoding.

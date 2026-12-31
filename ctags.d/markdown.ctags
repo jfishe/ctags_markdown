@@ -14,18 +14,66 @@
 --kinddef-notes=d,doctag,doctags
 --kinddef-notes=e,tag,tags
 
+# The first table is the initial table.
 --_tabledef-notes=main
+--_tabledef-notes=start
+--_tabledef-notes=body
+--_tabledef-notes=text
+--_tabledef-notes=backtick3
+--_tabledef-notes=backtick4
+--_tabledef-notes=tilde3
+--_tabledef-notes=tilde4
 --_tabledef-notes=frontmatter
 --_tabledef-notes=fmtags
 
---_mtable-regex-notes=main/---//{tenter=frontmatter}
+# The guest extra parses fenced Markdown again, as a separate document. Tags
+# from a guest run have the guest extra, so make a tag that is not written and
+# stop if it has that extra.
+--_mtable-regex-notes=main/(.)/\1/d/{mgroup=1}{placeholder}{_advanceTo=0start}{{
+    /start _tjump
+    . :extras { { /guest eq { _tquit } if } forall } if
+}}
+
+# Only the start of the file may open YAML metadata. Elsewhere, --- is a
+# thematic break, a table delimiter or code.
+--_mtable-regex-notes=start/---[ \t\r]*\n//{tenter=frontmatter,body}
+--_mtable-regex-notes=start///{tjump=body}
+
+# Start of a line: skip fenced code, with optional indent, quote or list marker.
+# Fences of 4 or more markers are treated as the same length.
+--_mtable-regex-notes=body/[ \t>]*(([-*+]|[0-9]+[.)])[ \t]+)?````+[^`\n]*(\n|$)//{tenter=backtick4}{_advanceTo=3start}
+--_mtable-regex-notes=body/[ \t>]*(([-*+]|[0-9]+[.)])[ \t]+)?```[^`\n]*(\n|$)//{tenter=backtick3}{_advanceTo=3start}
+--_mtable-regex-notes=body/[ \t>]*(([-*+]|[0-9]+[.)])[ \t]+)?~~~~+[^\n]*//{tenter=tilde4}
+--_mtable-regex-notes=body/[ \t>]*(([-*+]|[0-9]+[.)])[ \t]+)?~~~[^\n]*//{tenter=tilde3}
+--_mtable-regex-notes=body///{tjump=text}
+
+# Rest of the line: skip code spans. Spans that cross lines are not recognized.
+--_mtable-regex-notes=text/\n//{tjump=body}
+--_mtable-regex-notes=text/```+[^`\n]+```+//
+--_mtable-regex-notes=text/``([^`\n]|`[^`\n])+``//
+--_mtable-regex-notes=text/`[^`\n]+`//
+--_mtable-regex-notes=text/`+//
 # Commas separate array elements. Do not include in tags.
 # Capture :vimwiki-syntax-tags:
 # with at least 3 characters to ignore SharePoint and Windows Drive letters.
---_mtable-regex-notes=main/:([a-zA-Z][-._\/a-zA-Z0-9]{2,}):/\1/e/{mgroup=1}{_advanceTo=1end}
+--_mtable-regex-notes=text/:([a-zA-Z][-._\/a-zA-Z0-9]{2,}):/\1/e/{mgroup=1}{_advanceTo=1end}
 # Capture #markdown-syntax-tags not needed since https://docs.ctags.io/en/latest/news/6-1-0.html
-# --_mtable-regex-notes=main/#([a-zA-Z0-9][-._\/a-zA-Z0-9]*)\s/\1/e/{mgroup=1}{_advanceTo=1end}
---_mtable-regex-notes=main/.//
+# --_mtable-regex-notes=text/#([a-zA-Z0-9][-._\/a-zA-Z0-9]*)\s/\1/e/{mgroup=1}{_advanceTo=1end}
+--_mtable-regex-notes=text/.//
+
+# Fenced code: the closing fence is at least as long as the opening fence.
+--_mtable-regex-notes=backtick3/\n[ \t>]*```+[ \t\r]*(\n|$)//{tleave}{_advanceTo=1start}
+--_mtable-regex-notes=backtick3/\n//
+--_mtable-regex-notes=backtick3/[^\n]+//
+--_mtable-regex-notes=backtick4/\n[ \t>]*````+[ \t\r]*(\n|$)//{tleave}{_advanceTo=1start}
+--_mtable-regex-notes=backtick4/\n//
+--_mtable-regex-notes=backtick4/[^\n]+//
+--_mtable-regex-notes=tilde3/\n[ \t>]*~~~+[ \t\r]*(\n|$)//{tleave}{_advanceTo=1start}
+--_mtable-regex-notes=tilde3/\n//
+--_mtable-regex-notes=tilde3/[^\n]+//
+--_mtable-regex-notes=tilde4/\n[ \t>]*~~~~+[ \t\r]*(\n|$)//{tleave}{_advanceTo=1start}
+--_mtable-regex-notes=tilde4/\n//
+--_mtable-regex-notes=tilde4/[^\n]+//
 
 # YAML metadata, tags:
 --_mtable-regex-notes=frontmatter/^tags: *//{tenter=fmtags}
