@@ -32,7 +32,7 @@
 !_TAG_PARSER_VERSION!Yaml	0.0	/current.age/
 !_TAG_PARSER_VERSION!YamlFrontMatter	0.0	/current.age/
 !_TAG_PATTERN_LENGTH_LIMIT	96	/0 for no limit/
-!_TAG_PROC_CWD	/home/jdfen/dev/ctags_markdown/	//
+!_TAG_PROC_CWD	/c/Users/jdfen/dev/ctags_markdown/	//
 !_TAG_PROGRAM_AUTHOR	Universal Ctags Team	//
 !_TAG_PROGRAM_NAME	Universal Ctags	/Derived from Exuberant Ctags/
 !_TAG_PROGRAM_URL	https://ctags.io/	/official site/
@@ -45,14 +45,13 @@ Heading L4	markdown_test.md	45;/^#### Heading L4$/;"	t	language:Markdown	subsect
 Heading L5	markdown_test.md	47;/^##### Heading L5$/;"	T	language:Markdown	subsubsection:Heading L1 Chapter""Heading L2 Section""Heading L3""Heading L4
 Heading L6	markdown_test.md	55;/^###### Heading L6$/;"	u	language:Markdown	l4subsection:Heading L1 Chapter""Heading L2 Section""Heading L3""Heading L4""Heading L5
 Title Heading	markdown_test.md	2;/^title: Title Heading$/;"	t	language:FrontMatter
-bibliography	markdown_test.md	8;/^bibliography: zk.bib$/;"	d	language:notes
 inlinetag-tag.2	markdown_test.md	29;/^:inlinetag-tag.2:inlinetag_3:$/;"	e	language:notes
 inlinetag-tag/4	markdown_test.md	31;/^:inlinetag-tag\/4:inlinetag5:$/;"	e	language:notes
 inlinetag1	markdown_test.md	27;/^:inlinetag1:$/;"	e	language:notes
 inlinetag5	markdown_test.md	31;/^:inlinetag-tag\/4:inlinetag5:$/;"	e	language:notes
 inlinetag6	markdown_test.md	33;/^ #inlinetag6 #inlinetag7$/;"	h	language:Markdown	section:Heading L1 Chapter""Heading L2 Section
 inlinetag7	markdown_test.md	33;/^ #inlinetag6 #inlinetag7$/;"	h	language:Markdown	section:Heading L1 Chapter""Heading L2 Section
-inlinetag8	markdown_test.md	40;/^  'bibliography:' in this case. #inlinetag8$/;"	h	language:Markdown	subsection:Heading L1 Chapter""Heading L2 Section""Heading L3
+inlinetag8	markdown_test.md	40;/^  `bibliography:` in this case. #inlinetag8$/;"	h	language:Markdown	subsection:Heading L1 Chapter""Heading L2 Section""Heading L3
 inlinetag_3	markdown_test.md	29;/^:inlinetag-tag.2:inlinetag_3:$/;"	e	language:notes
 tag-dash-2	markdown_test.md	5;/^  - tag-dash-2$/;"	d	language:notes
 tag/4	markdown_test.md	7;/^  - tag\/4$/;"	d	language:notes

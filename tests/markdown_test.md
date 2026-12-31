@@ -36,9 +36,9 @@ type: note
 
 ### Heading L3
 
-- `doctag` regex incorrectly includes the `YAML` key following 'tag:',
-  'bibliography:' in this case. #inlinetag8
-- Vimwiki inline tags should be at least 2 characters to avoid matching:
+- `doctag` regex should not include the `YAML` key following `tags:`,
+  `bibliography:` in this case. #inlinetag8
+- Vimwiki inline tags should be at least 3 characters to avoid matching:
   - [SharePoint URL containing :f:](https://somewhere.sharepoint.com/:f:/r/sites/some_site/Shared%20Documents/some_doc?csf=1&web=1&e=8QtXVg)
   - [Windows Drive Letter in URL](file:S:/some_folder/some_file.docx)
 

@@ -32,14 +32,13 @@
 !_TAG_PARSER_VERSION!Yaml	0.0	/current.age/
 !_TAG_PARSER_VERSION!YamlFrontMatter	0.0	/current.age/
 !_TAG_PATTERN_LENGTH_LIMIT	96	/0 for no limit/
-!_TAG_PROC_CWD	/home/jdfen/dev/ctags_markdown/	//
+!_TAG_PROC_CWD	/c/Users/jdfen/dev/ctags_markdown/	//
 !_TAG_PROGRAM_AUTHOR	Universal Ctags Team	//
 !_TAG_PROGRAM_NAME	Universal Ctags	/Derived from Exuberant Ctags/
 !_TAG_PROGRAM_URL	https://ctags.io/	/official site/
 !_TAG_PROGRAM_VERSION	6.2.0	//
 !_TAG_ROLE_DESCRIPTION!Yaml!anchor	alias	/alias/
 Title Heading	markdown_test_space.md	2;/^title: Title Heading$/;"	t	language:FrontMatter
-bibliography	markdown_test_space.md	4;/^bibliography: zk.bib$/;"	d	language:notes
 tag-dash-2	markdown_test_space.md	3;/^tags: tag1 tag-dash-2 tag_3 tag\/4$/;"	d	language:notes
 tag/4	markdown_test_space.md	3;/^tags: tag1 tag-dash-2 tag_3 tag\/4$/;"	d	language:notes
 tag1	markdown_test_space.md	3;/^tags: tag1 tag-dash-2 tag_3 tag\/4$/;"	d	language:notes
