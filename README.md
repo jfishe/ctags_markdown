@@ -27,14 +27,15 @@ tags:
 :abc:a123-._:
 ```
 
-- Start from [Michał Góral's Ctags For Markdown Notes](https://goral.net.pl/post/ctags-for-notes/).
+- Start from
+  [Michał Góral's Ctags For Markdown Notes](https://goral.net.pl/post/ctags-for-notes/).
 - Extend the default Markdown `langdef` with `notes`.
 - Enable `guest` parser to tag `YAML` titles.
 - Notes parser allows:
   - Tags with hyphen, period and underscore, after first letter.
   - Hashtag and Vimwiki colon-separated inline-tags.
-- Ignore single character Vimwiki colon-separated tags to prevent tagging URL
-  fragments and Windows drive letters.
+- Ignore Vimwiki colon-separated tags shorter than 3 characters to prevent
+  tagging URL fragments and Windows drive letters.
 - Enable `UTF8` input and output encoding.
 
 ```bash
@@ -81,8 +82,8 @@ ctags.d
 
 - Enable `FrontMatter` by adding `guest` and `subparser` extras.
 - Add language field because Markdown and `FrontMatter` re-use LETTER "t".
-- Concatenate the line number and pattern with a semicolon in between, similar
-  to [Vimwiki Tags](https://github.com/vimwiki/vimwiki).
+- Concatenate the line number and pattern with a semicolon in between,
+  similar to [Vimwiki Tags](https://github.com/vimwiki/vimwiki).
 
 ```bash
 ctags --list-subparsers=Markdown
@@ -116,13 +117,17 @@ ctags --list-extras
 
 ## Installation
 
-- Download archive, `release.tar.gz` or `release.zip`, from
-  [GitHub Releases](https://github.com/jfishe/ctags_markdown/releases).
+- Download archive, `release.tar.gz` or `release.zip`,
+  from [GitHub Releases](https://github.com/jfishe/ctags_markdown/releases).
 - Extract the contents of the archive folder `ctags.d` to one of the locations
   expected by [Universal Ctags], e.g., `~/.ctags.d` or
   `<project root>/.ctags.d`.
 
 ## Testing
+
+The tests ignore personal ctags configuration
+and pass with [Universal Ctags] v6.1.0 and v6.2.x.
+Both scripts return a failing exit code when tags differ.
 
 To compare against expected output:
 

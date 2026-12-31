@@ -117,33 +117,43 @@ function do_action1() {
   Os:require "ctags"
   Os:require "readtags"
 
+  # Ignore personal ctags configuration. NONE must be the first option.
   ctags_param=(
+    --options=NONE
     --options="$script_install_folder"/ctags.d
     --sort=yes
     --tag-relative=always
   )
+  # readtags v6.1 ignores options that follow the --list action.
   readtags_param=(
-    --list
     --extension-fields
     --line-number
+    --list
     )
 
   IO:log "Ctags executable: $(which ctags)" \
     "Ctags parameters: ${ctags_param[*]}"
 
+  local failed=0
   for i in "$script_install_folder"/tests/*.md; do
     tagsout="${i%.md}"
     ctags "${ctags_param[@]}" -o "${tagsout}.tags" "$i" 2> "${tagsout}.out"
 
     tags=$(readtags --tag-file "${tagsout}.tags" "${readtags_param[@]}")
     expected=$(readtags --tag-file "${tagsout}.expectedtags" "${readtags_param[@]}")
-    diff <(echo "$expected" ) <(echo "$tags")
+    diff <(echo "$expected") <(echo "$tags") || failed=$((failed + 1))
 
     if [ -n "${overwrite+set}" ]; then
       ctags "${ctags_param[@]}" -o "${tagsout}.expectedtags" "$i" 2>> "${tagsout}.out"
     fi
   done
 
+  if [[ -z "${overwrite+set}" ]] && ((failed)); then
+    IO:alert "$failed test file(s) differ from expected tags"
+    # IO:die and Script:exit always exit 0.
+    trap - INT TERM EXIT
+    exit 1
+  fi
 }
 
 function do_action2() {

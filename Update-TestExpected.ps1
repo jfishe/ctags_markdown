@@ -47,8 +47,9 @@ $PathCtags = (Get-Item -Path "$PSScriptRoot\ctags.d")
 $PathTest = Get-ChildItem -Path "$PSScriptRoot\tests\*.md"
 
 $Parameters = @(
+        "--options=NONE",
         "--options=$PathCtags",
-        "--sort=no"
+        "--sort=yes"
         )
 
 foreach ($item in $PathTest) {
@@ -58,4 +59,7 @@ foreach ($item in $PathTest) {
     Write-Verbose $item
     Write-Verbose $Outfile
     &$exe $Parameters -o "$Outfile" "$item"
+    # Windows ctags writes CRLF.
+    $Content = [System.IO.File]::ReadAllText($Outfile) -replace "`r`n", "`n"
+    [System.IO.File]::WriteAllText($Outfile, $Content)
 }
