@@ -1,3 +1,6 @@
+# The fields, extras and excmd options apply to all languages, not only Markdown.
+# ctags has no form of them for a single language.
+
 # Include language for reference because Markdown and FrontMatter reuse LETTER "t".
 --fields=+{language}
 # Enable FrontMatter subparser, if available.
@@ -6,9 +9,6 @@
 # Concatenate the line number and pattern with a semicolon in between.
 # Similar to Vimwiki Tags https://github.com/vimwiki/vimwiki
 --excmd=combine
-
---input-encoding=UTF-8
---output-encoding=UTF-8
 
 --langdef=notes{base=Markdown}
 --kinddef-notes=d,doctag,doctags

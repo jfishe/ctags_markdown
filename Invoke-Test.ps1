@@ -50,7 +50,8 @@ $PathTest = Get-ChildItem -Path "$PSScriptRoot\tests\*.md"
 $Parameters = @(
         "--options=NONE",
         "--options=$PathCtags",
-        "--sort=yes"
+        "--sort=yes",
+        "--tag-relative=always"
         )
 
 $ReadTags_Parameters = @(
